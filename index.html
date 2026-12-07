@@ -4,7 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>АРРИВА</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стили встроены прямо сюда, чтобы точно работали */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #e8dcd4; min-height: 100vh; }
+        header { background: #f0a8b8; padding: 20px 40px; }
+        .logo { font-weight: 900; font-size: 28px; letter-spacing: 3px; color: #5a3a44; }
+        main { padding: 30px 40px; }
+        .section-title { font-size: 22px; color: #7a5a64; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+        .card-wrap { position: relative; }
+        .open-checkbox { display: none; }
+        .card { display: block; cursor: pointer; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.12); transition: transform 0.15s; }
+        .card:hover { transform: scale(1.03); }
+        .card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+        
+        .detail { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+        .open-checkbox:checked ~ .detail { display: flex; }
+        .detail-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; overflow: hidden; position: relative; }
+        .detail-box > img { display: block; width: 100%; max-height: 60vh; object-fit: cover; }
+        .detail-info { padding: 16px 20px 20px; }
+        .detail-info h2 { font-size: 18px; color: #5a3a44; margin-bottom: 12px; }
+        .detail-close { position: absolute; top: 10px; right: 12px; background: rgba(0,0,0,0.55); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; }
+        .play-btn { background: #f0a8b8; border: none; color: #5a3a44; font-weight: 700; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+        .play-btn:hover { background: #e896a8; }
+    </style>
 </head>
 <body>
 
@@ -21,15 +45,15 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open1" class="open-checkbox">
                 <label for="open1" class="card">
-                    <img src="images/photo1c.jpg" alt="Фото 1">
+                    <!-- УБРАЛИ images/ -->
+                    <img src="photo1c.jpg" alt="Фото 1">
                 </label>
                 <div class="detail detail-1">
                     <div class="detail-box">
                         <label for="open1" class="detail-close">✕</label>
-                        <img src="images/photo1c.jpg" alt="Фото 1">
+                        <img src="photo1c.jpg" alt="Фото 1">
                         <div class="detail-info">
                             <h2>15.06.2026</h2>
-                            <!-- МУЗЫКА 1 -->
                             <audio id="audio1" src="music/song1.mp3"></audio>
                             <button class="play-btn" onclick="playAudio('audio1', this)">▶ Песня по вайбу</button>
                         </div>
@@ -41,12 +65,12 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open2" class="open-checkbox">
                 <label for="open2" class="card">
-                    <img src="images/photo2c.jpg" alt="Фото 2">
+                    <img src="photo2c.jpg" alt="Фото 2">
                 </label>
                 <div class="detail detail-2">
                     <div class="detail-box">
                         <label for="open2" class="detail-close">✕</label>
-                        <img src="images/photo2c.jpg" alt="Фото 2">
+                        <img src="photo2c.jpg" alt="Фото 2">
                         <div class="detail-info">
                             <h2>03.06.2026</h2>
                             <audio id="audio2" src="music/song2.m4a"></audio>
@@ -60,12 +84,12 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open3" class="open-checkbox">
                 <label for="open3" class="card">
-                    <img src="images/photo3c.jpg" alt="Фото 3">
+                    <img src="photo3c.jpg" alt="Фото 3">
                 </label>
                 <div class="detail detail-3">
                     <div class="detail-box">
                         <label for="open3" class="detail-close">✕</label>
-                        <img src="images/photo3c.jpg" alt="Фото 3">
+                        <img src="photo3c.jpg" alt="Фото 3">
                         <div class="detail-info">
                             <h2>07.11.2025</h2>
                             <audio id="audio3" src="music/song3.m4a"></audio>
@@ -79,12 +103,12 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open4" class="open-checkbox">
                 <label for="open4" class="card">
-                    <img src="images/photo4c.jpg" alt="Фото 4">
+                    <img src="photo4c.jpg" alt="Фото 4">
                 </label>
                 <div class="detail detail-4">
                     <div class="detail-box">
                         <label for="open4" class="detail-close">✕</label>
-                        <img src="images/photo4c.jpg" alt="Фото 4">
+                        <img src="photo4c.jpg" alt="Фото 4">
                         <div class="detail-info">
                             <h2>09.08.2025</h2>
                             <audio id="audio4" src="music/song4.mp3"></audio>
@@ -98,12 +122,12 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open5" class="open-checkbox">
                 <label for="open5" class="card">
-                    <img src="images/photo5c.jpg" alt="Фото 5">
+                    <img src="photo5c.jpg" alt="Фото 5">
                 </label>
                 <div class="detail detail-5">
                     <div class="detail-box">
                         <label for="open5" class="detail-close">✕</label>
-                        <img src="images/photo5c.jpg" alt="Фото 5">
+                        <img src="photo5c.jpg" alt="Фото 5">
                         <div class="detail-info">
                             <h2>10.07.2025</h2>
                             <audio id="audio5" src="music/song5.m4a"></audio>
@@ -117,12 +141,12 @@
             <div class="card-wrap">
                 <input type="checkbox" id="open6" class="open-checkbox">
                 <label for="open6" class="card">
-                    <img src="images/photo6c.jpg" alt="Фото 6">
+                    <img src="photo6c.jpg" alt="Фото 6">
                 </label>
                 <div class="detail detail-6">
                     <div class="detail-box">
                         <label for="open6" class="detail-close">✕</label>
-                        <img src="images/photo6c.jpg" alt="Фото 6">
+                        <img src="photo6c.jpg" alt="Фото 6">
                         <div class="detail-info">
                             <h2>06.07.2025</h2>
                             <audio id="audio6" src="music/song6.mp3"></audio>
@@ -132,7 +156,7 @@
                 </div>
             </div>
 
-
+        </div>
     </main>
 
     <!-- СКРИПТ ДЛЯ МУЗЫКИ -->
@@ -142,7 +166,6 @@
         function playAudio(audioId, button) {
             const audio = document.getElementById(audioId);
 
-            // Если нажали на ту же песню, которая играет — ставим на паузу
             if (currentAudio === audio) {
                 if (audio.paused) {
                     audio.play();
@@ -154,20 +177,16 @@
                 return;
             }
 
-            // Если играет другая песня — выключаем её
             if (currentAudio) {
                 currentAudio.pause();
-                currentAudio.currentTime = 0; // сброс на начало
-                // Возвращаем текст кнопки у предыдущей песни
+                currentAudio.currentTime = 0;
                 document.querySelectorAll('.play-btn').forEach(btn => btn.textContent = "▶ Песня по вайбу");
             }
 
-            // Включаем новую
             audio.play();
             button.textContent = "⏸ Пауза";
             currentAudio = audio;
 
-            // Когда песня заканчивается, возвращаем кнопку в исходное состояние
             audio.onended = function() {
                 button.textContent = "▶ Песня по вайбу";
                 currentAudio = null;
